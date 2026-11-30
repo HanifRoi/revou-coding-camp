@@ -142,11 +142,16 @@ function formatHijriDate(date) {
 
 // Fungsi untuk format tanggal Nasional Indonesia
 function formatIndonesianDate(date) {
+    const dayName = new Intl.DateTimeFormat('id-ID', { weekday: 'long' }).format(date);
+    const monthName = new Intl.DateTimeFormat('id-ID', { month: 'long' }).format(date);
+    const year = date.getFullYear();
+    const day = date.getDate();
+    
     return {
-        arabic: new Intl.DateTimeFormat('id-ID', { weekday: 'long' }).format(date),
-        english: new Intl.DateTimeFormat('id-ID', { month: 'long' }).format(date),
-        dayName: new Intl.DateTimeFormat('id-ID', { weekday: 'long' }).format(date),
-        fullDate: new Intl.DateTimeFormat('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(date)
+        arabic: dayName,
+        english: monthName,
+        dayName: dayName,
+        fullDate: `${day} ${monthName} ${year}`
     };
 }
 
@@ -417,6 +422,9 @@ function switchMode(mode) {
     
     // Re-render calendar with appropriate mode
     renderCalendarForMode();
+    
+    // Update tanggal setelah switch mode
+    updateTime();
 }
 
 // Fungsi render calendar berdasarkan mode saat ini
@@ -491,12 +499,12 @@ function animateElements() {
 
 // Event listener untuk saat halaman dimuat
 document.addEventListener('DOMContentLoaded', function() {
-    // Inisialisasi aplikasi - default ke mode Hijriah
+    // Set default mode first
+    switchMode('hijriah');
+    
+    // Inisialisasi aplikasi
     updateTime();
     animateElements();
-    
-    // Set default mode
-    switchMode('hijriah');
     
     // Auto-refresh setiap hari pada pukul 00:00
     const refreshAtMidnight = function() {
