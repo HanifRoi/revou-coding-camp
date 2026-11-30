@@ -283,6 +283,9 @@ function renderSholatSchedule() {
 function updateTime() {
     const now = new Date();
     
+    // Update jam WIB (real-time)
+    updateClock();
+    
     // Update Gregorian date
     document.getElementById('gregorianDate').textContent = new Intl.DateTimeFormat('id-ID', {
         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
@@ -305,6 +308,65 @@ function updateTime() {
     renderSholatSchedule();
     renderImportantIslamicDates();
     renderNationalHolidays();
+}
+
+function updateClock() {
+    const now = new Date();
+    
+    // Format jam WIB
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    
+    document.getElementById('currentTime').textContent = `${hours}:${minutes}:${seconds}`;
+    
+    // Hitung waktu sholat berikutnya
+    updateNextPrayerInfo(now);
+}
+
+function updateNextPrayerInfo(now) {
+    const times = SHOLAT_TIMES[selectedCity];
+    const currentTime = now.getHours() * 60 + now.getMinutes();
+    
+    const prayerTimes = [
+        { name: 'Subuh', time: times.subuh },
+        { name: 'Dzuhur', time: times.dzuhur },
+        { name: 'Ashar', time: times.ashar },
+        { name: 'Maghrib', time: times.maghrib },
+        { name: 'Isya', time: times.isya }
+    ];
+    
+    let nextPrayer = null;
+    let minDiff = Infinity;
+    
+    prayerTimes.forEach(prayer => {
+        const [h, m] = prayer.time.split(':').map(Number);
+        const prayerMinutes = h * 60 + m;
+        const diff = prayerMinutes - currentTime;
+        
+        if (diff > 0 && diff < minDiff) {
+            minDiff = diff;
+            nextPrayer = prayer;
+        }
+    });
+    
+    if (nextPrayer) {
+        const hours = Math.floor(minDiff / 60);
+        const minutes = minDiff % 60;
+        
+        let countdownText = '';
+        if (hours > 0) {
+            countdownText = `${hours} jam ${minutes} menit lagi`;
+        } else {
+            countdownText = `${minutes} menit lagi`;
+        }
+        
+        document.getElementById('nextPrayerInfo').textContent = 
+            `Sholat ${nextPrayer.name} dalam ${countdownText} (${nextPrayer.time})`;
+    } else {
+        document.getElementById('nextPrayerInfo').textContent = 
+            `Sholat Subuh besok pukul ${times.subuh}`;
+    }
 }
 
 function renderImportantIslamicDates() {
@@ -497,7 +559,10 @@ document.addEventListener('DOMContentLoaded', function() {
     populateCityDropdown();
     updateTime();
     
-    // Update every minute
+    // Update clock every second for real-time display
+    setInterval(updateClock, 1000);
+    
+    // Update calendar and date info every minute
     setInterval(updateTime, 60000);
     
     // Setup event listeners
