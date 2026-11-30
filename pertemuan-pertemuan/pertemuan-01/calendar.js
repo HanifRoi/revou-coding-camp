@@ -74,6 +74,10 @@ const CITIES = [
 
 let selectedCity = 'kebumen'; // Default Kebumen
 
+// Calendar navigation state
+let currentViewMonth = new Date().getMonth();
+let currentViewYear = new Date().getFullYear();
+
 // Bulan Hijriah
 const ISLAMIC_MONTHS = [
     "Muharam", "Safar", "Rabi'ul Awal", "Rabi'ul Akhir", 
@@ -81,37 +85,194 @@ const ISLAMIC_MONTHS = [
     "Ramadhan", "Syawal", "Dzul Qa'dah", "Dzul Hijjah"
 ];
 
-// Tanggal Penting Islam
+// Tanggal Penting Islam 2025 (Fixed Gregorian Dates)
+// Format: "day-month-year" (Gregorian)
 const IMPORTANT_DATES = {
-    "10-1": { name: "Asyura", type: "minor" },
-    "12-3": { name: "Maulid Nabi Muhammad SAW", type: "major" },
-    "27-7": { name: "Isra Mikraj", type: "major" },
-    "1-9": { name: "Awal Ramadhan", type: "major" },
-    "17-9": { name: "Nuzulul Quran", type: "minor" },
-    "1-10": { name: "Idul Fitri", type: "major" },
-    "10-12": { name: "Idul Adha", type: "major" },
-    "1-1": { name: "Tahun Baru Hijriah", type: "major" }
+    // Muharram 1446 H (Juli 2024 - ongoing)
+    "7-1-2025": { name: "Hari ke-7 Muharram", hijri: "7 Muharram 1446 H", type: "minor" },
+    
+    // Rajab 1446 H
+    "27-1-2025": { name: "Isra Mikraj Nabi Muhammad SAW", hijri: "27 Rajab 1446 H", type: "major" },
+    
+    // Sya'ban 1446 H
+    "14-2-2025": { name: "Nisfu Sya'ban", hijri: "15 Sya'ban 1446 H", type: "minor" },
+    
+    // Ramadhan 1446 H
+    "1-3-2025": { name: "Awal Ramadhan 1446 H", hijri: "1 Ramadhan 1446 H", type: "major" },
+    "10-3-2025": { name: "10 Hari Terakhir Ramadhan", hijri: "10 Ramadhan 1446 H", type: "minor" },
+    "17-3-2025": { name: "Nuzulul Quran", hijri: "17 Ramadhan 1446 H", type: "major" },
+    "21-3-2025": { name: "Lailatul Qadar (perkiraan)", hijri: "21 Ramadhan 1446 H", type: "major" },
+    "23-3-2025": { name: "Lailatul Qadar (perkiraan)", hijri: "23 Ramadhan 1446 H", type: "major" },
+    "25-3-2025": { name: "Lailatul Qadar (perkiraan)", hijri: "25 Ramadhan 1446 H", type: "major" },
+    "27-3-2025": { name: "Lailatul Qadar (perkiraan)", hijri: "27 Ramadhan 1446 H", type: "major" },
+    "29-3-2025": { name: "Lailatul Qadar (perkiraan)", hijri: "29 Ramadhan 1446 H", type: "major" },
+    
+    // Syawal 1446 H
+    "30-3-2025": { name: "Idul Fitri 1446 H", hijri: "1 Syawal 1446 H", type: "major" },
+    "31-3-2025": { name: "Idul Fitri (Hari ke-2)", hijri: "2 Syawal 1446 H", type: "major" },
+    
+    // Dzulqa'dah & Dzulhijjah 1446 H
+    "27-5-2025": { name: "Awal Dzulqa'dah (Bulan Haram)", hijri: "1 Dzulqa'dah 1446 H", type: "minor" },
+    "26-6-2025": { name: "Awal Dzulhijjah 1446 H", hijri: "1 Dzulhijjah 1446 H", type: "minor" },
+    "1-7-2025": { name: "Awal 10 Hari Dzulhijjah", hijri: "6 Dzulhijjah 1446 H", type: "minor" },
+    "5-7-2025": { name: "Hari Tarwiyah", hijri: "8 Dzulhijjah 1446 H", type: "minor" },
+    "6-7-2025": { name: "Hari Arafah", hijri: "9 Dzulhijjah 1446 H", type: "major" },
+    "7-7-2025": { name: "Idul Adha 1446 H", hijri: "10 Dzulhijjah 1446 H", type: "major" },
+    "8-7-2025": { name: "Hari Tasyriq ke-1", hijri: "11 Dzulhijjah 1446 H", type: "minor" },
+    "9-7-2025": { name: "Hari Tasyriq ke-2", hijri: "12 Dzulhijjah 1446 H", type: "minor" },
+    "10-7-2025": { name: "Hari Tasyriq ke-3", hijri: "13 Dzulhijjah 1446 H", type: "minor" },
+    
+    // Muharram 1447 H
+    "26-7-2025": { name: "Tahun Baru Islam 1447 H", hijri: "1 Muharram 1447 H", type: "major" },
+    "4-8-2025": { name: "Hari Asyura", hijri: "10 Muharram 1447 H", type: "major" },
+    
+    // Rabi'ul Awal 1447 H
+    "3-10-2025": { name: "Maulid Nabi Muhammad SAW", hijri: "12 Rabi'ul Awal 1447 H", type: "major" },
+    
+    // Rajab 1447 H
+    "16-1-2026": { name: "Isra Mikraj Nabi Muhammad SAW", hijri: "27 Rajab 1447 H", type: "major" },
+    
+    // Ramadhan 1447 H (2026)
+    "18-2-2026": { name: "Awal Ramadhan 1447 H", hijri: "1 Ramadhan 1447 H", type: "major" },
+    
+    // November 2026 - tidak ada tanggal Islam penting
 };
 
-// Hari Libur Nasional Indonesia 2025
+// Hari Libur & Peringatan Nasional Indonesia 2025-2026
+// Format: "day-month-year" (Gregorian)
 const NATIONAL_DATES = {
-    "1-1": { name: "Tahun Baru 2025", type: "libur" },
-    "29-1": { name: "Tahun Baru Imlek", type: "libur" },
-    "29-3": { name: "Hari Raya Nyepi", type: "libur" },
-    "31-3": { name: "Isra Mikraj", type: "libur" },
-    "18-4": { name: "Wafat Isa Al-Masih", type: "libur" },
-    "31-3": { name: "Hari Raya Idul Fitri", type: "libur" },
-    "1-4": { name: "Hari Raya Idul Fitri", type: "libur" },
-    "1-5": { name: "Hari Buruh", type: "libur" },
-    "29-5": { name: "Kenaikan Isa Al-Masih", type: "libur" },
-    "1-6": { name: "Hari Lahir Pancasila", type: "libur" },
-    "7-6": { name: "Hari Raya Waisak", type: "libur" },
-    "7-6": { name: "Idul Adha", type: "libur" },
-    "28-6": { name: "Tahun Baru Islam 1447 H", type: "libur" },
-    "17-8": { name: "Hari Kemerdekaan RI", type: "libur" },
-    "6-9": { name: "Maulid Nabi Muhammad SAW", type: "libur" },
-    "25-12": { name: "Hari Raya Natal", type: "libur" }
+    // Januari 2025
+    "1-1-2025": { name: "Tahun Baru Masehi 2025", type: "libur" },
+    "29-1-2025": { name: "Tahun Baru Imlek 2576 Kongzili", type: "libur" },
+    
+    // Februari 2025
+    "2-2-2025": { name: "Hari Lahan Basah Sedunia", type: "peringatan" },
+    "12-2-2025": { name: "Pemilu Serentak 2025", type: "libur" },
+    "14-2-2025": { name: "Hari Kasih Sayang", type: "peringatan" },
+    "21-2-2025": { name: "Hari Bahasa Ibu Internasional", type: "peringatan" },
+    
+    // Maret 2025
+    "1-3-2025": { name: "Hari Kehakiman Nasional", type: "peringatan" },
+    "8-3-2025": { name: "Hari Perempuan Internasional", type: "peringatan" },
+    "21-3-2025": { name: "Hari Puisi Sedunia", type: "peringatan" },
+    "22-3-2025": { name: "Hari Air Sedunia", type: "peringatan" },
+    "29-3-2025": { name: "Hari Suci Nyepi (Tahun Baru Saka 1947)", type: "libur" },
+    "30-3-2025": { name: "Hari Raya Idul Fitri 1446 H", type: "libur" },
+    "31-3-2025": { name: "Hari Raya Idul Fitri 1446 H (Hari ke-2)", type: "libur" },
+    
+    // April 2025
+    "1-4-2025": { name: "Cuti Bersama Idul Fitri", type: "cuti" },
+    "2-4-2025": { name: "Cuti Bersama Idul Fitri", type: "cuti" },
+    "3-4-2025": { name: "Cuti Bersama Idul Fitri", type: "cuti" },
+    "4-4-2025": { name: "Cuti Bersama Idul Fitri", type: "cuti" },
+    "7-4-2025": { name: "Hari Kesehatan Sedunia", type: "peringatan" },
+    "18-4-2025": { name: "Wafat Isa Almasih", type: "libur" },
+    "21-4-2025": { name: "Hari Kartini", type: "peringatan" },
+    "22-4-2025": { name: "Hari Bumi", type: "peringatan" },
+    
+    // Mei 2025
+    "1-5-2025": { name: "Hari Buruh Internasional", type: "libur" },
+    "2-5-2025": { name: "Hari Pendidikan Nasional", type: "peringatan" },
+    "12-5-2025": { name: "Hari Raya Waisak 2569 BE", type: "libur" },
+    "15-5-2025": { name: "Hari Keluarga Internasional", type: "peringatan" },
+    "17-5-2025": { name: "Hari Buku Nasional", type: "peringatan" },
+    "20-5-2025": { name: "Hari Kebangkitan Nasional", type: "peringatan" },
+    "29-5-2025": { name: "Kenaikan Isa Almasih", type: "libur" },
+    
+    // Juni 2025
+    "1-6-2025": { name: "Hari Lahir Pancasila", type: "libur" },
+    "5-6-2025": { name: "Hari Lingkungan Hidup Sedunia", type: "peringatan" },
+    "7-6-2025": { name: "Hari Raya Idul Adha 1446 H", type: "libur" },
+    "26-6-2025": { name: "Tahun Baru Islam 1447 H", type: "libur" },
+    
+    // Juli 2025
+    "17-7-2025": { name: "Hari Keadilan Internasional", type: "peringatan" },
+    
+    // Agustus 2025
+    "17-8-2025": { name: "Hari Kemerdekaan RI ke-80", type: "libur" },
+    
+    // September 2025
+    "3-9-2025": { name: "Maulid Nabi Muhammad SAW", type: "libur" },
+    
+    // Oktober 2025
+    "1-10-2025": { name: "Hari Kesaktian Pancasila", type: "peringatan" },
+    "2-10-2025": { name: "Hari Batik Nasional", type: "peringatan" },
+    "5-10-2025": { name: "Hari Guru Sedunia", type: "peringatan" },
+    "16-10-2025": { name: "Hari Pangan Sedunia", type: "peringatan" },
+    "24-10-2025": { name: "Hari PBB", type: "peringatan" },
+    "28-10-2025": { name: "Hari Sumpah Pemuda", type: "peringatan" },
+    
+    // November 2025
+    "5-11-2025": { name: "Hari Cinta Puspa dan Satwa Nasional", type: "peringatan" },
+    "10-11-2025": { name: "Hari Pahlawan", type: "peringatan" },
+    "12-11-2025": { name: "Hari Ayah Nasional", type: "peringatan" },
+    "25-11-2025": { name: "Hari Guru Nasional", type: "peringatan" },
+    
+    // Desember 2025
+    "1-12-2025": { name: "Hari AIDS Sedunia", type: "peringatan" },
+    "10-12-2025": { name: "Hari HAM Internasional", type: "peringatan" },
+    "22-12-2025": { name: "Hari Ibu", type: "peringatan" },
+    "25-12-2025": { name: "Hari Raya Natal", type: "libur" },
+    "26-12-2025": { name: "Cuti Bersama Natal", type: "cuti" },
+    
+    // 2026 (untuk testing November 2026)
+    "1-1-2026": { name: "Tahun Baru Masehi 2026", type: "libur" },
+    "10-11-2026": { name: "Hari Pahlawan", type: "peringatan" },
+    "25-11-2026": { name: "Hari Guru Nasional", type: "peringatan" }
 };
+
+// ===================================
+// CALENDAR NAVIGATION
+// ===================================
+
+function previousMonth() {
+    currentViewMonth--;
+    if (currentViewMonth < 0) {
+        currentViewMonth = 11;
+        currentViewYear--;
+    }
+    updateCalendarView();
+}
+
+function nextMonth() {
+    currentViewMonth++;
+    if (currentViewMonth > 11) {
+        currentViewMonth = 0;
+        currentViewYear++;
+    }
+    updateCalendarView();
+}
+
+function resetToToday() {
+    const now = new Date();
+    currentViewMonth = now.getMonth();
+    currentViewYear = now.getFullYear();
+    updateCalendarView();
+}
+
+function updateCalendarView() {
+    renderCalendar();
+    renderImportantIslamicDates();
+    renderNationalHolidays();
+    updateMonthYearDisplay();
+}
+
+function updateMonthYearDisplay() {
+    const monthNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    
+    const displayText = `${monthNames[currentViewMonth]} ${currentViewYear}`;
+    document.getElementById('currentMonthYear').textContent = displayText;
+    
+    // Update title based on whether viewing current month
+    const now = new Date();
+    const isCurrentMonth = currentViewMonth === now.getMonth() && currentViewYear === now.getFullYear();
+    document.getElementById('calendarTitle').textContent = isCurrentMonth ? 
+        'Kalender Bulan Ini' : 
+        `Kalender ${monthNames[currentViewMonth]} ${currentViewYear}`;
+}
 
 // ===================================
 // FUNGSI KONVERSI HIJRIAH
@@ -184,8 +345,11 @@ function renderCalendar() {
     
     const now = new Date();
     const today = now.getDate();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const todayMonth = now.getMonth();
+    const todayYear = now.getFullYear();
+    
+    const year = currentViewYear;
+    const month = currentViewMonth;
     
     const firstDayOfMonth = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -201,10 +365,11 @@ function renderCalendar() {
     for (let day = 1; day <= daysInMonth; day++) {
         const date = new Date(year, month, day);
         const dayOfWeek = date.getDay();
-        const dateKey = `${day}-${month + 1}`;
+        const dateKey = `${day}-${month + 1}-${year}`;
         const nationalDate = NATIONAL_DATES[dateKey];
+        const islamicDate = IMPORTANT_DATES[dateKey];
         const hijri = formatHijriDate(date);
-        const isToday = day === today;
+        const isToday = day === today && month === todayMonth && year === todayYear;
         
         const dayCell = document.createElement('div');
         dayCell.className = 'h-20 flex flex-col items-center justify-center rounded-lg p-2 text-center transition-all duration-300 border';
@@ -220,11 +385,39 @@ function renderCalendar() {
         }
         // Hari libur nasional
         else if (nationalDate && nationalDate.type === 'libur') {
-            dayCell.className += ' libur-nasional';
+            dayCell.className += ' bg-red-900/40 border-red-400';
             dayCell.innerHTML = `
-                <div class="font-bold text-lg">${day}</div>
-                <div class="text-xs">${hijri.day} ${ISLAMIC_MONTHS[hijri.month]}</div>
-                <div class="text-xs font-semibold mt-1">${nationalDate.name}</div>
+                <div class="font-bold text-lg text-white">${day}</div>
+                <div class="text-xs text-red-200">${hijri.day} ${ISLAMIC_MONTHS[hijri.month]}</div>
+                <div class="text-xs font-semibold mt-1 text-red-100">🏖️ Libur</div>
+            `;
+        }
+        // Cuti bersama
+        else if (nationalDate && nationalDate.type === 'cuti') {
+            dayCell.className += ' bg-orange-900/30 border-orange-400';
+            dayCell.innerHTML = `
+                <div class="font-bold text-lg text-white">${day}</div>
+                <div class="text-xs text-orange-200">${hijri.day} ${ISLAMIC_MONTHS[hijri.month]}</div>
+                <div class="text-xs font-semibold mt-1 text-orange-100">📅 Cuti</div>
+            `;
+        }
+        // Hari peringatan nasional
+        else if (nationalDate && nationalDate.type === 'peringatan') {
+            dayCell.className += ' bg-purple-900/30 border-purple-400';
+            dayCell.innerHTML = `
+                <div class="font-bold text-white">${day}</div>
+                <div class="text-xs text-purple-200">${hijri.day} ${ISLAMIC_MONTHS[hijri.month]}</div>
+                <div class="text-xs text-purple-300">🎗️</div>
+            `;
+        }
+        // Hari penting Islam
+        else if (islamicDate) {
+            const bgColor = islamicDate.type === 'major' ? 'bg-emerald-900/40' : 'bg-teal-900/30';
+            dayCell.className += ` ${bgColor} border-emerald-400`;
+            dayCell.innerHTML = `
+                <div class="font-bold text-lg text-white">${day}</div>
+                <div class="text-xs text-emerald-200">${hijri.day} ${ISLAMIC_MONTHS[hijri.month]}</div>
+                <div class="text-xs font-semibold mt-1 text-emerald-100">⭐ Islam</div>
             `;
         }
         // Hari Jumat
@@ -371,45 +564,44 @@ function updateNextPrayerInfo(now) {
 
 function renderImportantIslamicDates() {
     const container = document.getElementById('importantDates');
-    const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
+    const currentMonth = currentViewMonth;
+    const currentYear = currentViewYear;
     
     let html = '';
     let foundDates = [];
     
     // Cari tanggal penting di bulan ini
     Object.keys(IMPORTANT_DATES).forEach(dateKey => {
-        const [day, month] = dateKey.split('-').map(Number);
-        const dateInfo = IMPORTANT_DATES[dateKey];
+        const [day, month, year] = dateKey.split('-').map(Number);
         
-        // Konversi ke Gregorian untuk bulan ini
-        const testDate = new Date(currentYear, currentMonth, day);
-        const hijriTest = formatHijriDate(testDate);
-        
-        // Cek apakah bulan Hijriah cocok
-        if (hijriTest.month === month - 1) {
+        // Cek apakah di bulan Gregorian saat ini
+        if (month - 1 === currentMonth && year === currentYear) {
+            const dateInfo = IMPORTANT_DATES[dateKey];
             foundDates.push({
-                day: hijriTest.day,
-                month: ISLAMIC_MONTHS[hijriTest.month],
+                day: day,
                 name: dateInfo.name,
-                type: dateInfo.type,
-                gregorianDate: testDate
+                hijri: dateInfo.hijri || '',
+                type: dateInfo.type
             });
         }
     });
     
     if (foundDates.length > 0) {
+        // Sort by day
+        foundDates.sort((a, b) => a.day - b.day);
+        
         foundDates.forEach(date => {
             const colorClass = date.type === 'major' ? 'text-amber-300' : 'text-amber-200';
+            const iconClass = date.type === 'major' ? '⭐' : '📅';
+            
             html += `
-                <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all">
-                    <div>
-                        <div class="font-bold text-amber-100">${date.name}</div>
-                        <div class="text-sm text-amber-200">${date.day} ${date.month}</div>
+                <div class="flex justify-between items-start p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all">
+                    <div class="flex-1">
+                        <div class="font-bold text-amber-100">${iconClass} ${date.name}</div>
+                        <div class="text-xs text-amber-200 mt-1">${date.hijri}</div>
                     </div>
-                    <div class="${colorClass} font-bold text-sm">
-                        ${date.gregorianDate.getDate()} ${new Intl.DateTimeFormat('id-ID', { month: 'short' }).format(date.gregorianDate)}
+                    <div class="${colorClass} font-bold text-lg ml-2">
+                        ${date.day}
                     </div>
                 </div>
             `;
@@ -417,8 +609,7 @@ function renderImportantIslamicDates() {
     } else {
         html = `
             <div class="text-center text-amber-200/70 text-sm py-4">
-                Tidak ada tanggal penting Islam di bulan ini.<br>
-                <span class="text-xs">Bulan Hijriah: ${ISLAMIC_MONTHS[formatHijriDate(now).month]}</span>
+                Tidak ada tanggal penting Islam di bulan ini.
             </div>
         `;
     }
@@ -428,18 +619,17 @@ function renderImportantIslamicDates() {
 
 function renderNationalHolidays() {
     const container = document.getElementById('nationalDates');
-    const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
+    const currentMonth = currentViewMonth;
+    const currentYear = currentViewYear;
     
     let html = '';
     let foundDates = [];
     
     // Cari hari libur di bulan ini
     Object.keys(NATIONAL_DATES).forEach(dateKey => {
-        const [day, month] = dateKey.split('-').map(Number);
+        const [day, month, year] = dateKey.split('-').map(Number);
         
-        if (month - 1 === currentMonth) {
+        if (month - 1 === currentMonth && year === currentYear) {
             foundDates.push({
                 day: day,
                 month: month,
@@ -454,18 +644,35 @@ function renderNationalHolidays() {
         foundDates.sort((a, b) => a.day - b.day);
         
         foundDates.forEach(date => {
-            const colorClass = 'text-indigo-300';
-            const badgeClass = 'bg-indigo-500/30';
+            let colorClass, badgeClass, icon, label;
+            
+            if (date.type === 'libur') {
+                colorClass = 'text-red-300';
+                badgeClass = 'bg-red-500/30';
+                icon = '🏖️';
+                label = 'Libur Nasional';
+            } else if (date.type === 'cuti') {
+                colorClass = 'text-orange-300';
+                badgeClass = 'bg-orange-500/30';
+                icon = '📅';
+                label = 'Cuti Bersama';
+            } else {
+                colorClass = 'text-purple-300';
+                badgeClass = 'bg-purple-500/30';
+                icon = '🎗️';
+                label = 'Peringatan';
+            }
             
             html += `
-                <div class="flex justify-between items-center p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all">
-                    <div>
-                        <div class="font-bold ${colorClass}">${date.name}</div>
-                        <div class="text-xs text-indigo-200">Hari ${date.type === 'libur' ? 'Libur' : 'Peringatan'}</div>
+                <div class="flex justify-between items-start p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all">
+                    <div class="flex-1">
+                        <div class="font-bold ${colorClass}">${icon} ${date.name}</div>
+                        <div class="text-xs mt-1">
+                            <span class="px-2 py-0.5 rounded text-xs font-semibold ${badgeClass}">${label}</span>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded text-xs font-semibold ${badgeClass}">Nasional</span>
-                        <span class="font-bold text-white">${date.day} ${new Intl.DateTimeFormat('id-ID', { month: 'long' }).format(new Date(currentYear, date.month - 1, date.day))}</span>
+                    <div class="font-bold text-white text-lg ml-2">
+                        ${date.day}
                     </div>
                 </div>
             `;
@@ -558,6 +765,7 @@ document.addEventListener('DOMContentLoaded', function() {
     switchMode('hijriah');
     populateCityDropdown();
     updateTime();
+    updateMonthYearDisplay(); // Initialize month/year display
     
     // Update clock every second for real-time display
     setInterval(updateClock, 1000);

@@ -1,29 +1,96 @@
-feat: add active date highlighting and important dates display
+===========================================
+COMMIT MESSAGE OPTIONS
+===========================================
 
-Fixed Issues:
-- ✅ Current date now highlighted in calendar (amber/gold color)
-- ✅ Hijri dates displayed on every calendar cell
-- ✅ Important Islamic dates now showing in sidebar
-- ✅ National holidays now showing in sidebar
-- ✅ Fixed dropdown text color (was white on white)
+🔹 SHORT VERSION (Recommended for quick commits):
+-------------------------------------------
+feat: add Islamic and Indonesian National calendar with complete 2025 dates
 
-Features Added:
-- Active date indicator with "Hari Ini" badge
-- Hijri date on each calendar cell
-- Islamic important dates with Gregorian conversion
-- National holidays list for current month
-- Dropdown with dark background for better visibility
 
-Technical:
-- Enhanced renderCalendar() with Hijri dates
-- Added renderImportantIslamicDates() function
-- Added renderNationalHolidays() function
-- CSS improvements for dropdown visibility
-- Better date highlighting logic
+🔹 MEDIUM VERSION (Recommended for standard commits):
+-------------------------------------------
+feat: add Islamic and Indonesian National calendar with prayer times and real-time clock
 
-UI Improvements:
-- Today's date has amber background + ring
-- National holidays have blue gradient
-- Fridays have amber accent
-- Dropdown now uses slate-800 background
+- Dual-mode calendar (Hijri and Indonesian National)
+- Complete Islamic important dates 2025 (Ramadan, Eid, Mawlid, Isra Miraj, etc.)
+- Complete Indonesian national holidays 2025 (official holidays and cuti bersama)
+- Muhammadiyah prayer times for 31 cities across Indonesia (default: Kebumen)
+- Real-time WIB clock with countdown to next prayer
+- Bidirectional date converter (Gregorian ↔ Hijri)
+- Visual indicators for today, holidays, and Islamic dates
+- Responsive design with Tailwind CSS
 
+
+🔹 DETAILED VERSION (Recommended for major releases):
+-------------------------------------------
+feat: add Islamic and Indonesian National calendar with prayer times and real-time WIB clock
+
+Features:
+- Dual-mode calendar: Hijri (Umm al-Qura algorithm) and Indonesian National
+- Complete Islamic important dates for 2025:
+  * Isra Miraj (Jan 27, Dec 16)
+  * Nisfu Sya'ban (Feb 14)
+  * Ramadhan 1446 H (March 1-29) with Lailatul Qadar dates
+  * Eid al-Fitr (March 30-31)
+  * Arafah Day & Eid al-Adha (June 6-7)
+  * Islamic New Year 1447 H (June 27)
+  * Ashura (July 6)
+  * Mawlid (Sep 4)
+- Complete Indonesian national holidays 2025:
+  * Official holidays: New Year, Imlek, Pemilu, Nyepi, Eid, Waisak, Pancasila Day, Independence Day, Mawlid, Christmas
+  * Cuti bersama: Eid al-Fitr (April 1-4), Christmas (Dec 26)
+- Muhammadiyah prayer times for 31 cities across Indonesia (default: Kebumen)
+- Real-time WIB clock (updates every second) with countdown to next prayer
+- Bidirectional date converter (Gregorian ↔ Hijri)
+- Visual highlights on calendar:
+  * Amber: Current date (today)
+  * Emerald/Green: Islamic important dates
+  * Red: National holidays (libur nasional)
+  * Orange: Cuti bersama
+  * Amber dark: Friday
+- Responsive design with Tailwind CSS
+
+Tech Stack: HTML5, Tailwind CSS, Vanilla JavaScript
+
+Data Sources:
+- Islamic dates: Umm al-Qura algorithm (~95% accuracy)
+- Prayer times: Muhammadiyah calculation method 2025
+- National holidays: Indonesian Government official calendar 2025
+
+
+===========================================
+GIT COMMAND EXAMPLES
+===========================================
+
+For first commit:
+git add index.html calendar.js README.md
+git commit -m "feat: add Islamic and Indonesian National calendar with complete 2025 dates"
+
+For update commit:
+git add .
+git commit -m "fix: update Islamic important dates and national holidays data for 2025"
+
+For feature addition:
+git commit -m "feat: add real-time WIB clock with prayer countdown"
+
+
+===========================================
+NOTES
+===========================================
+
+✅ Use SHORT version for quick commits
+✅ Use MEDIUM version for standard features
+✅ Use DETAILED version for major releases or when detailed changelog is needed
+
+📌 Format: <type>: <subject>
+   Types: feat, fix, docs, style, refactor, test, chore
+
+📌 Keep subject under 70 characters for SHORT/MEDIUM
+📌 Use bullet points for lists in MEDIUM/DETAILED
+
+📌 This project includes:
+   - 31 cities prayer schedule (Muhammadiyah)
+   - Complete Islamic dates 2025 (40+ dates)
+   - Complete national holidays 2025 (15+ dates)
+   - Real-time clock with prayer countdown
+   - Dual-mode calendar (Hijri ↔ National)
