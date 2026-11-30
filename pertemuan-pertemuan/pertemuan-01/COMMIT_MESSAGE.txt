@@ -1,0 +1,29 @@
+feat: add active date highlighting and important dates display
+
+Fixed Issues:
+- ✅ Current date now highlighted in calendar (amber/gold color)
+- ✅ Hijri dates displayed on every calendar cell
+- ✅ Important Islamic dates now showing in sidebar
+- ✅ National holidays now showing in sidebar
+- ✅ Fixed dropdown text color (was white on white)
+
+Features Added:
+- Active date indicator with "Hari Ini" badge
+- Hijri date on each calendar cell
+- Islamic important dates with Gregorian conversion
+- National holidays list for current month
+- Dropdown with dark background for better visibility
+
+Technical:
+- Enhanced renderCalendar() with Hijri dates
+- Added renderImportantIslamicDates() function
+- Added renderNationalHolidays() function
+- CSS improvements for dropdown visibility
+- Better date highlighting logic
+
+UI Improvements:
+- Today's date has amber background + ring
+- National holidays have blue gradient
+- Fridays have amber accent
+- Dropdown now uses slate-800 background
+
