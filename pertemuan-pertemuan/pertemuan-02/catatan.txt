@@ -1,9 +1,11 @@
+MEMBAHAS TENTANG HTML DAN CSS.
+
 HTML = hyper text markup language (kerangka kerangka)
 stadart html sekarang html:5, element di html diwakili dengan tag <heading>
 <paragraf>
 
     struktur kode:
-    <docs>
+        <docs>
         <html>
             <head></head>
             <body></body>
