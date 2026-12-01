@@ -1,97 +1,356 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ini adalah judul</title>
-</head>
-<body>
-    <p>Ini paragraf</p>
-    <h1>Ini Judul Bab 1</h1>
-    <h2>1.1</h2>
-    <h3>1.1.1</h3>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pertemuan 2 - HTML Dasar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#ec4899",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      /* Aesthetic Gradient Background */
+      .aesthetic-bg {
+        background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        position: relative;
+      }
+      .aesthetic-bg::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          radial-gradient(
+            circle at 15% 50%,
+            rgba(139, 92, 246, 0.08) 0,
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 85% 30%,
+            rgba(236, 72, 153, 0.08) 0,
+            transparent 25%
+          );
+        pointer-events: none;
+        z-index: 0;
+      }
+      .aesthetic-card {
+        background: linear-gradient(145deg, #ffffff, #fafafa);
+        border: 1px solid rgba(229, 231, 235, 0.6);
+        transition: all 0.3s ease;
+      }
+      .aesthetic-card:hover {
+        box-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body class="aesthetic-bg text-gray-800 min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-white/80 backdrop-blur-md shadow-md sticky top-0 z-50 border-b border-gray-100"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <h1 class="text-3xl font-bold text-primary">
+          Pertemuan 2 - HTML Dasar
+        </h1>
+        <p class="text-gray-600 mt-1">
+          Mempelajari struktur HTML dan styling dasar
+        </p>
+      </div>
+    </header>
 
-    <hr>
+    <main class="container mx-auto px-6 py-8 space-y-12">
+      <!-- Paragraf & Heading -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h1 class="text-3xl font-bold mb-4 text-gray-900">
+          Heading & Paragraf
+        </h1>
+        <p class="text-gray-600 mb-6">
+          Ini adalah paragraf dengan desain modern yang elegan.
+        </p>
 
-    <p>Misalkan aku punya paragraf, aku mau salah satu kataku di<b>bold</b> dan juga di<i>Italic</i> aku juga maunya dia di <sub>Turun</sub></p>
+        <div class="space-y-4">
+          <h1 class="text-4xl font-bold text-gray-900">Ini Judul Bab 1</h1>
+          <h2 class="text-3xl font-semibold text-gray-800">1.1</h2>
+          <h3 class="text-2xl font-medium text-gray-700">1.1.1</h3>
+        </div>
 
-    <h2>Unorder list (UL)</h2>
-    <ul>
-        <li>Mangga</li>
-        <li>Pisang</li>
-        <li>Bambu</li>
-    </ul>
+        <div class="my-8 border-t border-gray-200"></div>
 
-    <ul>
-        <li type="square">Mangga</li>
-        <li type="disc">Pisang</li>
-        <li type="none">Bambu</li>
-    </ul>
-    <hr>
-    <hr>
-    <h2>Order list (OL)</h2>
-    <ol>
-        <li>Buka github</li>
-        <li>Tambah Repositori</li>
-        <li>Ini nama Repositori</li>
-        <li>Create Repositori</li>
-    </ol>
+        <p class="text-gray-700 leading-relaxed">
+          Misalkan aku punya paragraf, aku mau salah satu kataku di
+          <span class="font-bold text-gray-900">bold</span> dan juga di
+          <span class="italic text-gray-700">Italic</span> aku juga maunya dia
+          di <span class="sub text-xs text-gray-600">Turun</span>
+        </p>
+      </section>
 
-    <hr>
-    <hr>
-    
-    <h2>Table</h2>
-    <table border="1">
-        <tr>
-             <th>No</th>
-            <th>Name</th>
-            <th>Umur</th>
-        </tr>
-       
+      <!-- Unordered List -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2">
+          Unorder List (UL)
+        </h2>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3">
+            <span class="text-primary mt-1">•</span>
+            <span class="text-gray-700">Mangga</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-primary mt-1">•</span>
+            <span class="text-gray-700">Pisang</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-primary mt-1">•</span>
+            <span class="text-gray-700">Bambu</span>
+          </li>
+        </ul>
 
-        <tr>
-            <td>1</td>
-            <td>Hanif</td>
-            <td>23</td>
-        </tr>
-    </table>
+        <div class="mt-8 p-4 bg-gray-50 rounded-lg">
+          <h3 class="font-semibold text-gray-800 mb-3">Custom List Style</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-3">
+              <span class="text-secondary mt-1 text-lg">■</span>
+              <span class="text-gray-700">Mangga (square)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-gray-800 mt-1">•</span>
+              <span class="text-gray-700">Pisang (disc)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-gray-700 mt-1">•</span>
+              <span class="text-gray-500">Bambu (none)</span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-    <hr>
-    <hr>
+      <!-- Ordered List -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2">
+          Order List (OL)
+        </h2>
+        <ol class="space-y-4">
+          <li class="flex items-start gap-4">
+            <span
+              class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold"
+              >1</span
+            >
+            <span class="text-gray-700">Buka github</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span
+              class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold"
+              >2</span
+            >
+            <span class="text-gray-700">Tambah Repositori</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span
+              class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold"
+              >3</span
+            >
+            <span class="text-gray-700">Ini nama Repositori</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span
+              class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold"
+              >4</span
+            >
+            <span class="text-gray-700">Create Repositori</span>
+          </li>
+        </ol>
+      </section>
 
-    <h2>Gambar atau Image</h2>
+      <!-- Table -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h2
+          class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2 border-gray-200"
+        >
+          Table Data
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200">
+                <th class="px-6 py-4 text-left font-semibold text-gray-700">
+                  No
+                </th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-700">
+                  Name
+                </th>
+                <th class="px-6 py-4 text-left font-semibold text-gray-700">
+                  Umur
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50/50 transition-colors">
+                <td class="px-6 py-4 text-gray-700">1</td>
+                <td class="px-6 py-4 font-medium text-gray-900">Hanif</td>
+                <td class="px-6 py-4 text-gray-600">23</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <img src="./img/pexels-chevanon-photography-325044.jpg" alt="gambar cupang" width="300">
-    <br>
+      <!-- Image -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h2
+          class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2 border-gray-200"
+        >
+          Gambar atau Image
+        </h2>
+        <div class="rounded-xl overflow-hidden shadow-md">
+          <img
+            src="./img/pexels-chevanon-photography-325044.jpg"
+            alt="Gambar cupang"
+            class="w-full h-auto object-cover max-w-2xl mx-auto"
+          />
+        </div>
+        <p class="text-center text-gray-500 mt-4 italic">
+          Gambar cupang yang cantik
+        </p>
+      </section>
 
-    <hr>
-    
+      <!-- Link -->
+      <section class="aesthetic-card rounded-xl p-8 text-center">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2">
+          Link
+        </h2>
+        <a
+          href="https://hanifroihan.vercel.app"
+          target="_blank"
+          class="inline-block bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+        >
+          🌐 Kunjungi Portfolio
+        </a>
+      </section>
 
-    <h2>Link</h2>
-    <hr>
-    <hr>
+      <!-- Form -->
+      <section class="aesthetic-card rounded-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 border-b pb-2">
+          Form Input
+        </h2>
+        <form class="space-y-6">
+          <div>
+            <label
+              for="nama"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Nama</label
+            >
+            <input
+              type="text"
+              id="nama"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+              placeholder="Masukkan nama..."
+            />
+          </div>
 
-    <a href="https://hanifroihan.vercel.app" target="_blank">Link porto</a>
+          <div>
+            <label
+              for="umur"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Umur</label
+            >
+            <input
+              type="number"
+              id="umur"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+              placeholder="Masukkan umur..."
+            />
+          </div>
 
-    <h2>Form</h2>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2"
+              >Pilihan</label
+            >
+            <div class="flex items-center gap-4">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="radio"
+                  name="pilihan"
+                  class="text-primary focus:ring-primary"
+                />
+                <span class="text-gray-700">Radio Button</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  class="text-primary focus:ring-primary"
+                />
+                <span class="text-gray-700">Checkbox</span>
+              </label>
+            </div>
+          </div>
 
-    <form action="method">
-        <label for="">Nama</label>
-        <input type="text" name="" id=""><br>
+          <div>
+            <label
+              for="komentar"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Komentar</label
+            >
+            <textarea
+              id="komentar"
+              rows="4"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+              placeholder="Tulis komentar..."
+            ></textarea>
+          </div>
 
-        <label for="">Umur</label>
-        <input type="number" name="" id=""> <br>
-        <input type="radio" name="" id="">
-        <input type="checkbox" name="" id=""><br>
-        <textarea name="" id=""></textarea><br>
+          <div>
+            <label
+              for="warna"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Apa warna favoritmu?</label
+            >
+            <select
+              id="warna"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all bg-white"
+            >
+              <option value="">Pilih warna...</option>
+              <option value="merah" class="text-red-600">🔴 Merah</option>
+              <option value="hijau" class="text-green-600">🟢 Hijau</option>
+              <option value="biru" class="text-blue-600">🔵 Biru</option>
+              <option value="kuning" class="text-yellow-600">🟡 Kuning</option>
+            </select>
+          </div>
 
-        <label for="">Apa warna favoritmu?</label>
-        <select name="" id="">
-            <option value="merah">merah</option>
-            <option value="hijau">hijau</option>
-        </select>
-   
-    </form>
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300"
+          >
+            ✨ Submit Form
+          </button>
+        </form>
+      </section>
+    </main>
 
-</body>
+    <footer
+      class="bg-white/80 backdrop-blur-md shadow-md mt-12 py-6 border-t border-gray-100"
+    >
+      <div class="container mx-auto px-6 text-center text-gray-600">
+        <p>
+          &copy; 2026 Pertemuan 2 - HTML Dasar. Dibuat dengan Tailwind CSS v4
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
