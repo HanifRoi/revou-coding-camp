@@ -1,0 +1,10 @@
+HTML = hyper text markup language (kerangka kerangka)
+stadart html sekarang html:5, element di html diwakili dengan tag <heading>
+<paragraf>
+
+    struktur kode:
+    <docs>
+        <html>
+            <head></head>
+            <body></body>
+        </html>
