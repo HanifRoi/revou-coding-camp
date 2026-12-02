@@ -1,2 +1,10 @@
 JavaScript = Untuk otak dari web
 
+kenapa butuh Js ? hal yang wajib digunakan ya karena membuat website menjadi lebih menarik dan user friendly.
+Bisa buat game,server dan banyak hal. Banyak dipakai perusahan contohnya E-commerce. 76% dev pake Js menurut data tahun 2022.
+
+Bedanya var, let const ?
+Var itu untuk bisa berubah2, itu scopenya itu lebih luat.
+Let itu Untuk bia berubah2, itu scopenya lebih kecil.
+Const itu untuk constan, atau nilainya tetap. Nilainya gak bisa diubah-ubah.
+
